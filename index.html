@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f8">
+  <title>BP Physio | Outils Kiné</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">BP</div>
+      <div>
+        <p class="eyebrow">LABORATOIRE DE BIOFEEDBACK</p>
+        <h1>BP Physio <span>Outils Kiné</span></h1>
+      </div>
+      <div class="status-pill"><span class="status-dot"></span> Démonstrateur local</div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">MOTEUR COMMUN · VERSION 0.1.0</p>
+        <h2>Le feedback devient<br><em>une expérience.</em></h2>
+        <p class="intro-copy">Premier banc d'essai du moteur : maintenir un signal dans une zone cible, avec feedback visuel, sonore et haptique indépendants.</p>
+      </div>
+      <div class="intro-badge" aria-hidden="true">
+        <span class="badge-ring ring-one"></span>
+        <span class="badge-ring ring-two"></span>
+        <span class="badge-core">BP</span>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Démonstrateur de biofeedback">
+      <div class="panel game-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">JEU 01 · MYOFEED</p>
+            <h3>Maintien de la cible</h3>
+          </div>
+          <span class="mode-tag">Signal simulé</span>
+        </div>
+
+        <div class="game-stage" id="game-stage">
+          <div class="stage-orbit orbit-a"></div>
+          <div class="stage-orbit orbit-b"></div>
+          <div class="target-zone" id="target-zone">
+            <div class="target-label">ZONE CIBLE</div>
+            <div class="target-value" id="target-value">40–60 <small>%</small></div>
+          </div>
+          <div class="signal-orb" id="signal-orb">
+            <span id="signal-value">20</span><small>%</small>
+          </div>
+          <div class="stage-caption" id="stage-caption">Ajustez le signal pour entrer dans la zone</div>
+        </div>
+
+        <div class="signal-control">
+          <div class="control-label"><label for="signal-input">Signal d'entrée simulé</label><output id="signal-output" for="signal-input">20 %</output></div>
+          <input id="signal-input" type="range" min="0" max="100" value="20" step="1">
+          <div class="range-ends"><span>0 %</span><span>100 %</span></div>
+        </div>
+
+        <div class="game-actions">
+          <button class="button button-primary" id="start-button" type="button">Démarrer l'essai</button>
+          <button class="button button-quiet" id="reset-button" type="button">Réinitialiser</button>
+        </div>
+      </div>
+
+      <aside class="panel settings-panel">
+        <p class="eyebrow">RÉGLAGES DU FEEDBACK</p>
+        <h3>Choisir les modalités</h3>
+        <p class="panel-subtitle">Chaque canal fonctionne indépendamment.</p>
+
+        <label class="toggle-row">
+          <span class="toggle-icon visual-icon">◉</span>
+          <span class="toggle-copy"><strong>Visuel</strong><small>Animation et état de la cible</small></span>
+          <input type="checkbox" id="visual-toggle" checked><span class="switch"></span>
+        </label>
+        <label class="toggle-row">
+          <span class="toggle-icon audio-icon">♫</span>
+          <span class="toggle-copy"><strong>Sonore</strong><small>Signal discret à l'entrée en cible</small></span>
+          <input type="checkbox" id="audio-toggle"><span class="switch"></span>
+        </label>
+        <label class="toggle-row">
+          <span class="toggle-icon haptic-icon">⌁</span>
+          <span class="toggle-copy"><strong>Haptique</strong><small>Vibration si l'appareil le permet</small></span>
+          <input type="checkbox" id="haptic-toggle"><span class="switch"></span>
+        </label>
+
+        <div class="settings-divider"></div>
+        <p class="eyebrow">PARAMÈTRES DE L'ESSAI</p>
+        <div class="setting-field">
+          <label for="target-min">Limite basse (%)</label>
+          <input id="target-min" type="number" min="0" max="100" value="40">
+        </div>
+        <div class="setting-field">
+          <label for="target-max">Limite haute (%)</label>
+          <input id="target-max" type="number" min="0" max="100" value="60">
+        </div>
+        <div class="setting-field">
+          <label for="trial-duration">Durée de l'essai (s)</label>
+          <input id="trial-duration" type="number" min="5" max="180" value="20">
+        </div>
+        <p class="settings-note">Les paramètres sont expérimentaux. La cible doit être définie par le professionnel en fonction de l'exercice choisi.</p>
+      </aside>
+    </section>
+
+    <section class="metrics-grid" aria-live="polite">
+      <article class="metric-card"><span>Temps dans la cible</span><strong id="time-in-target">0.0 <small>s</small></strong></article>
+      <article class="metric-card"><span>Précision moyenne</span><strong id="accuracy">— <small>%</small></strong></article>
+      <article class="metric-card"><span>Temps écoulé</span><strong id="elapsed">0.0 <small>s</small></strong></article>
+      <article class="metric-card"><span>État</span><strong class="metric-state" id="trial-state">En attente</strong></article>
+    </section>
+
+    <footer>
+      <span>BP PHYSIO · OUTILS KINÉ</span>
+      <span>Prototype technique · Signal simulé · Aucune donnée enregistrée</span>
+    </footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
