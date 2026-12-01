@@ -5,14 +5,12 @@ const $ = (id) => document.getElementById(id);
 const input = $("signal-input");
 const orb = $("signal-orb");
 const targetZone = $("target-zone");
-const gameStage = $("game-stage");
 const startButton = $("start-button");
 
 let min = 40;
 let max = 60;
 let durationSeconds = 20;
 let timerId = null;
-let lastInTarget = false;
 
 const feedback = new FeedbackManager({
   onVisualChange: ({ inTarget }) => {
@@ -80,16 +78,18 @@ function startTrial() {
   }
   $("target-value").innerHTML = `${min}–${max} <small>%</small>`;
   game.configure({ min, max });
-  game.scorer = game.scorer.constructor ? game.scorer : game.scorer;
   game.start();
   feedback.reset();
   startButton.textContent = "Essai en cours…";
   input.disabled = false;
   updateSignal();
+
+  // Le curseur est échantillonné régulièrement pour mesurer le temps passé dans la cible,
+  // même lorsque sa valeur reste stable entre deux manipulations.
   timerId = setInterval(() => {
+    updateSignal();
     const snapshot = game.snapshot();
-    updateMetrics(snapshot);
-    if (snapshot.elapsedMs >= durationSeconds * 1000) finishTrial();
+    if (snapshot.running && snapshot.elapsedMs >= durationSeconds * 1000) finishTrial();
   }, 100);
 }
 
