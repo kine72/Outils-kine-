@@ -3,9 +3,8 @@ import { createTrialScorer, isWithinTarget } from "../../core/scoring.js";
 /** Jeu générique de maintien dans une plage, indépendant du matériel d'acquisition. */
 export class HoldTargetGame {
   constructor({ min = 40, max = 60, onUpdate = () => {} } = {}) {
-    this.configure({ min, max });
     this.onUpdate = onUpdate;
-    this.scorer = createTrialScorer({ min, max });
+    this.configure({ min, max });
     this.running = false;
     this.startedAt = null;
     this.elapsedMs = 0;
@@ -20,6 +19,7 @@ export class HoldTargetGame {
     }
     this.min = min;
     this.max = max;
+    this.scorer = createTrialScorer({ min, max });
   }
 
   start(now = performance.now()) {
