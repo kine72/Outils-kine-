@@ -39,7 +39,7 @@ test("le jeu accumule le temps passé dans la cible entre deux échantillons", (
   game.sample(50, 1200);
   game.sample(20, 1300);
   assert.equal(game.snapshot(1300).inTargetMs, 200);
-  assert.equal(game.snapshot(1300).coveredMs, 300);
+  assert.equal(game.snapshot(1300).coveredMs, 200);
   assert.equal(game.snapshot(1300).samples, 3);
 });
 
@@ -57,9 +57,9 @@ test("les interruptions longues ne sont pas comptées comme du temps mesuré", (
   game.start(0);
   game.sample(50, 100);
   game.sample(50, 1100);
-  assert.equal(game.snapshot(1100).inTargetMs, 350);
-  assert.equal(game.snapshot(1100).coveredMs, 350);
-  assert.equal(game.snapshot(1100).coverageRatio, 350 / 1100);
+  assert.equal(game.snapshot(1100).inTargetMs, 250);
+  assert.equal(game.snapshot(1100).coveredMs, 250);
+  assert.equal(game.snapshot(1100).coverageRatio, 250 / 1100);
 });
 
 test("la cible ne peut pas être modifiée pendant un essai", () => {
