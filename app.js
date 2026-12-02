@@ -60,6 +60,7 @@ function finishTrial() {
     timerId = null;
   }
   game.stop();
+  startButton.disabled = false;
   startButton.textContent = "Démarrer un nouvel essai";
   feedback.reset();
 }
@@ -76,10 +77,12 @@ function startTrial() {
     $("stage-caption").textContent = "La durée doit être comprise entre 5 et 180 secondes.";
     return;
   }
+  if (game.snapshot().running) return;
   $("target-value").innerHTML = `${min}–${max} <small>%</small>`;
   game.configure({ min, max });
   game.start();
   feedback.reset();
+  startButton.disabled = true;
   startButton.textContent = "Essai en cours…";
   input.disabled = false;
   updateSignal();
@@ -93,7 +96,10 @@ function startTrial() {
   }, 100);
 }
 
-$("visual-toggle").addEventListener("change", (event) => feedback.configure({ visual: event.target.checked }));
+$("visual-toggle").addEventListener("change", (event) => {
+  feedback.configure({ visual: event.target.checked });
+  updateSignal();
+});
 $("audio-toggle").addEventListener("change", (event) => feedback.configure({ audio: event.target.checked }));
 $("haptic-toggle").addEventListener("change", (event) => feedback.configure({ haptic: event.target.checked }));
 input.addEventListener("input", updateSignal);
@@ -103,6 +109,7 @@ $("reset-button").addEventListener("click", () => {
   timerId = null;
   game.reset();
   feedback.reset();
+  startButton.disabled = false;
   startButton.textContent = "Démarrer l'essai";
   input.disabled = false;
   updateSignal();
